@@ -24,7 +24,6 @@ import java.util.List;
 @EnableWebSecurity
 @RequiredArgsConstructor
 public class SecurityConfig {
-
     private final JwtAuthFilter jwtAuthFilter;
 
     @Bean
@@ -37,7 +36,7 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/repuestos/**", "/api/servicios/**", "/api/testimonios/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/solicitudes/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/solicitudes/**", "/api/retiros/**").permitAll()
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
