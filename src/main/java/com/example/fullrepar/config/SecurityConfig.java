@@ -37,7 +37,9 @@ public class SecurityConfig {
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/repuestos/**", "/api/servicios/**", "/api/testimonios/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/solicitudes/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/solicitudes").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/solicitudes/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.PUT, "/api/solicitudes/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
