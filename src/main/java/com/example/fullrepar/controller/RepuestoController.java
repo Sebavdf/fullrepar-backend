@@ -35,6 +35,7 @@ public class RepuestoController {
                 .map(rep -> {
                     rep.setNombre(datos.getNombre());
                     rep.setEstado(datos.getEstado());
+                    rep.setPrecio(datos.getPrecio());
                     rep.setDescripcion(datos.getDescripcion());
                     rep.setImagenUrl(datos.getImagenUrl());
                     rep.setDisponible(datos.getDisponible());

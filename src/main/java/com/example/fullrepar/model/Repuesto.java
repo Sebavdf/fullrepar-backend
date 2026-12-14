@@ -10,7 +10,6 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-
 public class Repuesto {
 
     @Id
@@ -26,9 +25,11 @@ public class Repuesto {
     @Column(length = 500)
     private String descripcion;
 
-    @Lob    
+    @Column(columnDefinition = "CLOB")
     private String imagenUrl;
 
+    @Builder.Default
+    private Integer precio = 0;
 
     @Builder.Default
     private Boolean disponible = true;
