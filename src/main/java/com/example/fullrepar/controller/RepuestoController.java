@@ -36,6 +36,9 @@ public class RepuestoController {
                     rep.setNombre(datos.getNombre());
                     rep.setEstado(datos.getEstado());
                     rep.setDescripcion(datos.getDescripcion());
+                    if (datos.getPrecio() != null) {
+                        rep.setPrecio(datos.getPrecio());
+                    }
                     rep.setImagenUrl(datos.getImagenUrl());
                     rep.setDisponible(datos.getDisponible());
                     return ResponseEntity.ok(repuestoRepository.save(rep));

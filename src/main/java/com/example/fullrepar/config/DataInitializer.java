@@ -35,12 +35,14 @@ public class DataInitializer implements CommandLineRunner {
                     .nombre("Bomba de desagüe universal")
                     .estado("Nuevo")
                     .descripcion("Compatible con LG, Samsung y Daewoo.")
+                    .precio(15000)
                     .disponible(true)
                     .build(),
                 Repuesto.builder()
                     .nombre("Placa lógica lavadora (Desarme chequeada)")
                     .estado("Chequeada en banco")
                     .descripcion("Probada al 100% con voltajes estables de control y potencia.")
+                    .precio(35000)
                     .disponible(true)
                     .build()
             ));

@@ -26,6 +26,10 @@ public class Repuesto {
     @Column(length = 500)
     private String descripcion;
 
+    @Column
+    @Builder.Default
+    private Integer precio = 0;
+
     @Lob    
     private String imagenUrl;
 
